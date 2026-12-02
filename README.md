@@ -1,7 +1,9 @@
 
 This is taken from https://huggingface.co/learn/llm-course/chapter12/5, with some changes to fix things which are broken in the link. The goal is to become familiar with finetuning LLMs using reinforcement learning. I ran the scripts here using RunPod (for GPU access). 
 
-The original LLM was trained using the usual maximum likelihood/cross-entropy. During any finetuning, we expect that that loss function increases on the original dataset since we are now optimizing the model with respect to a different loss function. This is what we see here. 
+This is the plot of GRPO loss. The reward term is zero due to the normalization step in GRPO, so the plot is effectively a multiple of the Kullback-Leibler term. The GRPO objective 
+function also contains a  -β KL$ term. Maximizing the loss is equivalent to minimizing the negative of the objective function, thus the plot below shows + β KL$. This means our GRPO objective
+is being maximized as desired. 
 
 ![image](https://github.com/dwight-nwaigwe/finetune-LLM-with-RL/blob/main/original_loss.png)
 
